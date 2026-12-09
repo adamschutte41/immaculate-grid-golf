@@ -1,0 +1,19 @@
+# Manual fixes applied after every automated build. Use Wikidata IDs (Q...).
+# Find one by opening the player's Wikipedia page -> "Wikidata item" in the sidebar.
+#
+# add:               # force a player into a category
+#   masters: [Q10133]
+# remove:            # take a player out of a category
+#   liv_golf: [Q123]
+# rename:            # change how a player's name displays in the game
+#   Q10133: Tiger Woods
+# golfers:          # Wikipedia titles to treat as golfers even though their
+#                   # Wikidata entry is missing the "golfer" occupation
+golfers:
+  - Jacob Bridgeman
+  - Sophia Popov
+  - Auston Kim
+  - Martin Vorster
+add: {}
+remove: {}
+rename: {}

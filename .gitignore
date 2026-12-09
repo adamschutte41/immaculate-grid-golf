@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.env
+
+# data pipeline
+data-pipeline/.venv/
+data-pipeline/.cache/
+data-pipeline/out/
+__pycache__/

@@ -1,0 +1,298 @@
+# Grid categories ("questions"). Each one becomes a set of player Wikidata IDs.
+#
+# source types:
+#   wiki_table    - links in one or more columns of matching tables on a Wikipedia page
+#   wiki_category - members of a Wikipedia category
+#   union         - players appearing in >= min_total rows across other categories
+#   (country and college categories are generated; see `countries` / `colleges` below)
+#
+# circuit: men | women | all. Every player is tagged men/women from Wikidata, and
+#   a grid for a circuit only uses that circuit's categories and players. "all"
+#   categories (Hall of Fame, countries, colleges) work for both.
+# group: two categories in the same group never face each other across the grid
+#   (e.g. "USA" vs "Sweden", or "Ryder Cup USA" vs "Ryder Cup Europe").
+
+# Which circuits the game generates grids for. Data for all circuits is always
+# built and kept, so turning LPGA on later is a one-line change here.
+circuits:
+  men: {enabled: true, label: "PGA Tour & men's pro golf"}
+  women: {enabled: false, label: "LPGA & women's pro golf"}
+
+categories:
+  # ---------------------------------------------------------------- men: majors
+  - id: masters
+    label: Masters champion
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: Masters Tournament, header_has: [Winner, Runner], column: Winner}
+
+  - id: us_open
+    label: U.S. Open champion
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: U.S. Open (golf), header_has: [Winner, Runner], column: Winner}
+
+  - id: open_championship
+    label: Open Championship winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: The Open Championship, header_has: [Winner, Runner], column: Winner}
+
+  - id: pga_championship
+    label: PGA Championship winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: PGA Championship, header_has: [Winner, Runner], column: Winner}
+
+  - id: major_champion
+    label: Major champion
+    type: achievement
+    circuit: men
+    source: {type: union, of: [masters, us_open, open_championship, pga_championship], min_total: 1}
+
+  - id: multiple_majors
+    label: 2+ major championships
+    type: achievement
+    circuit: men
+    source: {type: union, of: [masters, us_open, open_championship, pga_championship], min_total: 2}
+
+  # ------------------------------------------------- men: other tournament wins
+  - id: players_championship
+    label: Players Championship winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: The Players Championship, header_has: [Winner, Margin], column: Winner}
+
+  - id: memorial
+    label: Memorial Tournament winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: Memorial Tournament, header_has: [Winner, Runner], column: Winner}
+
+  - id: bay_hill
+    label: Arnold Palmer Invitational winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: Arnold Palmer Invitational, header_has: [Winner, Runner], column: Winner}
+
+  - id: pebble_beach
+    label: Pebble Beach Pro-Am winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: AT&T Pebble Beach Pro-Am, header_has: [Winner, Runner], column: Winner}
+
+  - id: riviera
+    label: Genesis Invitational / L.A. Open winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: Genesis Invitational, header_has: [Winner, Runner], column: Winner}
+
+  - id: heritage
+    label: RBC Heritage winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: RBC Heritage, header_has: [Winner, Runner], column: Winner}
+
+  - id: phoenix_open
+    label: Phoenix Open winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: Phoenix Open, header_has: [Winner, Runner], column: Winner}
+
+  - id: tour_championship
+    label: Tour Championship winner
+    type: tournament
+    circuit: men
+    source: {type: wiki_table, page: Tour Championship, header_has: [Winner, Runner], column: Winner}
+
+  # ------------------------------------------------- men: season & career honors
+  - id: fedex_cup
+    label: FedEx Cup champion
+    type: achievement
+    circuit: men
+    source: {type: wiki_table, page: FedEx Cup, header_has: [Winner, Playoffs], column: Winner}
+
+  - id: world_no1
+    label: World No. 1
+    type: achievement
+    circuit: men
+    source: {type: wiki_table, page: List of world number one male golfers, header_has: [Player, Start date], column: Player}
+
+  - id: pga_tour_wins_20
+    label: 20+ PGA Tour wins
+    type: achievement
+    circuit: men
+    source: {type: wiki_table, page: List of golfers with most PGA Tour wins, header_has: [Player, Wins], column: Player, min: {column: Wins, value: 20}}
+
+  - id: money_list
+    label: PGA Tour money list leader
+    type: achievement
+    circuit: men
+    source: {type: wiki_table, page: PGA Tour, header_has: [Season, Winner, Prize money], column: Winner}
+
+  - id: player_of_year
+    label: PGA Tour Player of the Year
+    type: award
+    circuit: men
+    source: {type: wiki_table, page: PGA Tour, header_has: [PGA Tour Player of the Year, Rookie], column: PGA Tour Player of the Year}
+
+  - id: rookie_of_year
+    label: PGA Tour Rookie of the Year
+    type: award
+    circuit: men
+    source: {type: wiki_table, page: PGA Tour, header_has: [PGA Tour Player of the Year, Rookie], column: Rookie of the Year}
+
+  - id: olympic_medal_men
+    label: Olympic medalist
+    type: achievement
+    circuit: men
+    source: {type: wiki_table, page: Golf at the Summer Olympics, section: "Men's individual", header_has: [Gold, Bronze], column: [Gold, Silver, Bronze]}
+
+  # ----------------------------------------------------------------- men: teams
+  - id: ryder_cup_usa
+    label: Ryder Cup (USA)
+    type: team
+    circuit: men
+    group: ryder_cup
+    source: {type: wiki_table, page: List of American Ryder Cup golfers, header_has: [Player, Editions], column: Player}
+
+  - id: ryder_cup_europe
+    label: Ryder Cup (Europe)
+    type: team
+    circuit: men
+    group: ryder_cup
+    source: {type: wiki_table, page: List of European Ryder Cup golfers, header_has: [Player, Editions], column: Player}
+
+  - id: liv_golf
+    label: Played on LIV Golf
+    type: tour
+    circuit: men
+    source: {type: wiki_category, category: LIV Golf players}
+
+  # -------------------------------------------------------------- women: majors
+  - id: chevron
+    label: Chevron Championship winner
+    type: tournament
+    circuit: women
+    source: {type: wiki_table, page: Chevron Championship, header_has: [Champion, Margin], column: Champion}
+
+  - id: us_womens_open
+    label: U.S. Women's Open champion
+    type: tournament
+    circuit: women
+    source: {type: wiki_table, page: U.S. Women's Open, header_has: [Champion, Runner], column: Champion}
+
+  - id: womens_pga
+    label: Women's PGA Championship winner
+    type: tournament
+    circuit: women
+    source: {type: wiki_table, page: Women's PGA Championship, header_has: [Champion, Location], column: Champion}
+
+  - id: womens_open
+    label: Women's British Open winner
+    type: tournament
+    circuit: women
+    source: {type: wiki_table, page: Women's British Open, header_has: [Champion, Runner], column: Champion}
+
+  - id: evian
+    label: Evian Championship winner
+    type: tournament
+    circuit: women
+    source: {type: wiki_table, page: Evian Championship, header_has: [Champion, Runner], column: Champion}
+
+  - id: womens_major_champion
+    label: Major champion
+    type: achievement
+    circuit: women
+    source: {type: union, of: [chevron, us_womens_open, womens_pga, womens_open, evian], min_total: 1}
+
+  - id: womens_multiple_majors
+    label: 2+ major championships
+    type: achievement
+    circuit: women
+    source: {type: union, of: [chevron, us_womens_open, womens_pga, womens_open, evian], min_total: 2}
+
+  # ---------------------------------------------- women: honors, rankings, teams
+  - id: womens_world_no1
+    label: World No. 1
+    type: achievement
+    circuit: women
+    source: {type: wiki_table, page: Women's World Golf Rankings, header_has: [Player, Start date], column: Player}
+
+  - id: lpga_player_of_year
+    label: LPGA Player of the Year
+    type: award
+    circuit: women
+    source: {type: wiki_table, page: LPGA Tour, header_has: [Player of the Year, Vare Trophy], column: Player of the Year}
+
+  - id: lpga_vare_trophy
+    label: Vare Trophy (low scoring average)
+    type: award
+    circuit: women
+    source: {type: wiki_table, page: LPGA Tour, header_has: [Player of the Year, Vare Trophy], column: Vare Trophy}
+
+  - id: lpga_rookie_of_year
+    label: LPGA Rookie of the Year
+    type: award
+    circuit: women
+    source: {type: wiki_table, page: LPGA Tour, header_has: [Player of the Year, Vare Trophy], column: Rookie of the Year}
+
+  - id: lpga_money_list
+    label: LPGA money list leader
+    type: achievement
+    circuit: women
+    source: {type: wiki_table, page: LPGA Tour, header_has: [Player, Earnings, Most wins], column: Player}
+
+  - id: olympic_medal_women
+    label: Olympic medalist
+    type: achievement
+    circuit: women
+    source: {type: wiki_table, page: Golf at the Summer Olympics, section: "Women's individual", header_has: [Gold, Bronze], column: [Gold, Silver, Bronze]}
+
+  - id: solheim_cup_usa
+    label: Solheim Cup (USA)
+    type: team
+    circuit: women
+    group: solheim_cup
+    source: {type: wiki_table, page: List of American Solheim Cup golfers, header_has: [Player, Editions], column: Player}
+
+  - id: solheim_cup_europe
+    label: Solheim Cup (Europe)
+    type: team
+    circuit: women
+    group: solheim_cup
+    source: {type: wiki_table, page: List of European Solheim Cup golfers, header_has: [Player, Editions], column: Player}
+
+  # ------------------------------------------------------------------- shared
+  - id: hall_of_fame
+    label: World Golf Hall of Fame
+    type: award
+    circuit: all
+    source: {type: wiki_category, category: World Golf Hall of Fame inductees}
+
+# Extra golfers pulled in only so country/college categories (and later, the
+# autocomplete list) cover more than just champions.
+player_pool:
+  - {type: wiki_category, category: PGA Tour golfers}
+  - {type: wiki_category, category: European Tour golfers}
+  - {type: wiki_category, category: LPGA Tour golfers}
+  - {type: wiki_category, category: Ladies European Tour golfers}
+
+# Country categories, from Wikidata "country for sport" (P1532), falling back to
+# citizenship (P27). Wikidata usually just says "United Kingdom", so these
+# Wikipedia categories supply the home nation golf actually uses.
+countries:
+  min_players: 15
+  home_nations:
+    Q21: [English male golfers, English female golfers]                          # England
+    Q22: [Scottish male golfers, Scottish female golfers]                        # Scotland
+    Q25: [Welsh male golfers, Welsh female golfers]                              # Wales
+    Q26: [Male golfers from Northern Ireland, Female golfers from Northern Ireland]  # Northern Ireland
+
+# College categories, from Wikipedia team categories such as "Texas Longhorns
+# men's golfers". A school's men's and women's teams share one category.
+colleges:
+  min_players: 8
+  parents:
+    - College men's golfers in the United States
+    - College women's golfers in the United States
